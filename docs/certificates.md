@@ -24,11 +24,10 @@ In the second part of this exercise, we will implement channel encryption to sec
 
 #### I. Set up the z/OS side
 
-1. Use the TSO command RACDCERT CERTAUTH GENCERT command to create a signer
-certificate with label 'MQ CA'.
+1. Generate a certificate authority signer certificate with label 'MQ CA'.
 
     ```
-    racdcert certauth gencert subjectsdn(CN('MQ CA') OU('ATS')
+    racdcert certauth gencert subjectsdn(CN('MQ CA') OU('WSC')
     O('IBM') C('US')) withlabel('MQ CA') keyusage(certsign)
     notafter(date(2029/12/31)) 
     ```
@@ -37,11 +36,10 @@ certificate with label 'MQ CA'.
     | ------- | -------- |
     | subjectsdn(CN('common-name') OU('organizational-unit-name1') O('organization-name') C('country')) | Specifies the subject's X.509 distinguished name, which consists of the following components: CommonName - specified with the CN subkeyword. Organizational Unit - specified with the OU subkeyword. Multiple values can be specified for the organizational unit. Country - specified with the C subkeyword. |
     | withlabel | Specifies the label assigned to this certificate. If specified, this must be unique to the user ID with which the certificate is associated. If not specified, it defaults in the same manner as the WITHLABEL keyword on the RACDCERT ADD command. |
-    | signwith | Specifies the certificate with a private key that is signing the certificate. If SIGNWITH is specified, it must refer to a certificate that has a private key associated with it. If no private key is associated with the certificate, an informational message is issued and processing stops. | 
-    | notafter | Specifies the local date and time after which the certificate is no longer valid 
+    | keyusage | Specifies a signature for other digital certificates and CRLs. | 
+    | notafter | Specifies the local date and time after which the certificate is no longer valid. |
     
-2.      Use the RACDCERT CERTAUTH GENCERT command to create a personal certificate for the
-MQ channel initiator (CHIN) with a label of 'MQCHIN'.
+2. Use the RACDCERT CERTAUTH GENCERT command to create a personal certificate for the MQ channel initiator (CHIN) with a label of 'MQ CHIN'.
 
     ```
     racdcert id(SYSPROG) gencert subjectsdn(CN('MQ CHIN') OU('ATS')
@@ -51,12 +49,8 @@ MQ channel initiator (CHIN) with a label of 'MQCHIN'.
 
 | Parameter | Meaning |
 | ------- | -------- |
-| subjectsdn | Specifies the subject's X.509 distinguished name, which consists of the following components: CommonName - specified with the CN subkeyword. Organizational Unit - specified with the OU subkeyword. Multiple values can be specified for the organizational unit. Country - specified with the C subkeyword. |
-| withlabel | Specifies the label assigned to this certificate. If specified, this must be unique to the user ID with which the certificate is associated. If not specified, it defaults in the same manner as the WITHLABEL keyword on the RACDCERT ADD command. |
+| id | Specifies certificate owner, which refers to ID the CHINIT started task is executing under. |  
 | signwith | Specifies the certificate with a private key that is signing the certificate. If SIGNWITH is specified, it must refer to a certificate that has a private key associated with it. If no private key is associated with the certificate, an informational message is issued and processing stops. | 
-| notafter | Specifies the local date and time after which the certificate is no longer valid. |
-
-> ***Tech-Tip:** SYSPROG is the MQ channel initiator region’s RACF identity under which the CHIN started task is executing.*
 
 3\.    Run the command 
 
@@ -70,14 +64,14 @@ Your output should look like this:
         Label: MQ CA                                          
         Certificate ID: 2QiJmZmDhZmjgdTYQMPB                  
         Status: TRUST                                         
-        Start Date: 2025/03/10 00:00:00                       
-        End Date:   2025/03/31 23:59:59                       
+        Start Date: 2026/03/10 00:00:00                       
+        End Date:   2026/03/31 23:59:59                       
         Serial Number:                                        
                 >00<                                             
         Issuer's Name:                                        
-                >CN=MQ CA.OU=ATS.O=IBM.C=US<                     
+                >CN=MQ CA.OU=WSC.O=IBM.C=US<                     
         Subject's Name:                                       
-                >CN=MQ CA.OU=ATS.O=IBM.C=US<                     
+                >CN=MQ CA.OU=WSC.O=IBM.C=US<                     
         Signing Algorithm: sha256RSA                          
         Key Usage: CERTSIGN                                   
         Key Type: RSA                                         
@@ -85,15 +79,15 @@ Your output should look like this:
         Private Key: YES                                      
         
 
-> ***Tech-Tip:** The common name (CN), organization unite(OU), organization(O) country (C) , labels and aliases are case sensitive. Subsequent RACF or keytool commands referencing a label, an alias or common name, etc. in any command must use the exact same case and spacing when referring to the values of these fields in the certificate (i.e. be consistent).*
+> ***Tech-Tip:** The common name (CN), organization unit(OU), organization(O) country (C) , labels and aliases are case sensitive. Subsequent RACF or keytool commands referencing a label, an alias or common name, etc. in any command must use the exact same case and spacing when referring to the values of these fields in the certificate (i.e. be consistent).*
 
 *For example, command racdcert certauth list(label(‘MQ CA’)) would display this certificate while command racdcert certauth list(label(‘mq CA’)) would not. Command racdcert certauth delete(label(‘MQ CA’)) could be used to delete this certificate while command racdcert certauth delete(label(‘mq CA’)) could not.*
 
-4\. Use the RACDCERT ADDRING command to create a RACF Key Ring for the MQ CHIN region’s RACF identity. The signer certificates and WMQ’s personal certificates will be connected to this key ring.
+4\. Use the RACDCERT ADDRING command to create a RACF Key Ring for the MQ CHIN region’s RACF identity. The signer certificates and MQ’s personal certificate will be connected to this key ring.
 
         racdcert id(user1) addring(MQCHIN.KeyRing) 
 
-> ***Tech-Tip:** RACF key rings are case sensitive so be sure to enter the key ring name, e.g. MQ.KeyRing in exactly the same case in subsequent commands.*
+> ***Tech-Tip:** RACF key rings are case sensitive so be sure to enter the key ring name, e.g. MQCHIN.KeyRing in exactly the same case in subsequent commands.*
 
 > ***Tech-Tip:** SYSPROG needs READ access to FACILITY resource IRR.DIGTCERT.LISTRING in order to access this key ring.*
 
@@ -114,6 +108,10 @@ Your output should look like this:
 
         racdcert id(SYSPROG) listring(MQCHIN.KeyRing)
 
+
+![Picture of MQCHIN key ring contents](assets/certificates/keyring.png "Contents of MQCHIN key ring")
+
+
 8\. The MQ signer certificate needs to be exported and installed in the client's trust stores. Use the RACDCERT CERTAUTH EXPORT command to export the MQ signer certificate from RACF into a sequential dataset.
 
         racdcert certauth export(label('MQ CA')) dsn(mq.cacert.cer)
@@ -122,8 +120,8 @@ Your output should look like this:
 
 1. Open a command window and enter the following:
 
-        user1@129.40.114.132's password:
-        Connected to 129.40.114.132.
+        user1@zos-ip-address's password:
+        Connected to zos-ip-address.
         sftp> cd //'USER1'
         sftp> ls /+mode=text
         /+mode=text
@@ -134,18 +132,18 @@ Your output should look like this:
 
         keytool -import -v -trustcacerts -alias "MQ CA" -file MQ.CACERT.CER -keystore USER1.jks
 
-3. Use the keytool genkey command to generate a self-signed certificate with the desired distinguished name specification. This is required in order to generate a certificate request that will be sent to RACF for signing by the MQ CA certificate.
+3. Use the keytool genkey command to generate a self-signed certificate with the chosen distinguished name specification. This is required in order to generate a certificate request that will be sent to RACF for signing by the MQ CA certificate.
 
-        keytool -genkey -alias "USER1" -dname "CN=USER1, OU=ATS, O=IBM, C=US" -keystore USER1jks -keyalg RSA
+        keytool -genkey -alias "USER1" -dname "CN=USER1, OU=WSC, O=IBM, C=US" -keystore USER1.jks -keyalg RSA
 
-4. Use the keytool certreq command to extraact the self-signed certificate to a certificate request file that can be uploaded to z/OS.
+4. Use the keytool certreq command to extract the self-signed certificate to a certificate request file that can be uploaded to z/OS.
 
         keytool -certreq -alias "USER1" -file certreq.cer -keystore USER1.jks
 
 5. Use ftp to move the certificate request to z/OS.
 
-        user1@129.40.114.132's password:
-        Connected to 129.40.114.132.
+        user1@zos-ip-address's password:
+        Connected to zos-ip-address.
         sftp> cd //'USER1'
         sftp> ls /+lrecl=256,recfm=vb,blksize=0
         /+lrecl=256,recfm=vb,blksize=0
@@ -175,8 +173,8 @@ Your output should look like this:
 
 10. Use ftp to move the signed certificate in dataset USER1.CERT.CER to Windows
 
-        user1@129.40.114.132's password:
-        Connected to 129.40.114.132.
+        user1@zos-ip-address's password:
+        Connected to zos-ip-address.
         sftp> cd //'USER1'
         sftp> ls /+mode=text
         /+mode=text
@@ -187,7 +185,7 @@ Your output should look like this:
 
         keytool -v -import -alias "USER1" -file CERT.CER -keystore USER1.jks
 
-> *Tech-tip* If the message “Certificate reply was installed in keystore” is not displayed then there was problem somewhere in this process. Steps 2 to 12 could repeated after removing file user1.jks and deleting the USER1 certificate with command racdcert id(USER1) delete(label('USER1')
+> *Tech-tip* If the message “Certificate reply was installed in keystore” is not displayed then there was problem somewhere in this process. Steps 2 to 12 could repeated after removing file USER1.jks and deleting the USER1 certificate with command ```racdcert id(USER1) delete(label('USER1'))```
 
 12\. To recap, in this part of the exercise, we configured a self-signed certificate.
 
@@ -292,7 +290,6 @@ property
  CSQM201I ZQS1 CSQMDRTC  DISPLAY CHSTATUS DETAILS 610               
  CHSTATUS(USER1.SSL.SVRCONN)                                        
  CHLDISP(PRIVATE)                                                   
- CONNAME(9.31.118.212)                                              
  CURRENT                                                            
  CHLTYPE(SVRCONN)                                                   
  STATUS(RUNNING)                                                    

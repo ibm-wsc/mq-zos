@@ -17,5 +17,5 @@ This site is a repository for IBM WSC intellectual capital related to IBM MQ for
 
 ### Acknowledgements
 
-Contributors to the site include Lyn Elkins, Mitch Johnson, and Dorothy Quincy
+Contributors to the site include Lyn Elkins, Mitch Johnson, Dorothy Quincy, Georgi Georgiev
 

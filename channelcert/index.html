@@ -1,0 +1,1910 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="IBM MQ for z/OS">
+      
+      
+        <meta name="author" content="IBM Z WSC">
+      
+      
+        <link rel="canonical" href="https://ibm-wsc.github.io/mq-zos/channelcert/">
+      
+      
+        <link rel="prev" href="../certificates/">
+      
+      
+        <link rel="next" href="../newqmdev/">
+      
+      
+      <link rel="icon" href="../assets/wsc-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.23">
+    
+    
+      
+        <title>Configuring TLS for a Client Application Lab - IBM MQ for z/OS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#using-ssltls-with-ibm-mq-for-zos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="IBM MQ for z/OS" class="md-header__button md-logo" aria-label="IBM MQ for z/OS" data-md-component="logo">
+      
+  <img src="../assets/wsc-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IBM MQ for z/OS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuring TLS for a Client Application Lab
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ibm-wsc/mq-zos" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="IBM MQ for z/OS" class="md-nav__button md-logo" aria-label="IBM MQ for z/OS" data-md-component="logo">
+      
+  <img src="../assets/wsc-logo.png" alt="logo">
+
+    </a>
+    IBM MQ for z/OS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ibm-wsc/mq-zos" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saf-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Basic SAF Authentication for MQ Console
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saf-keyrings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Configuring SAF Key Rings for MQ Console
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Certificate Management Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Configuring TLS for a Client Application Lab
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Configuring TLS for a Client Application Lab
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#audience-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      Audience Level
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview-of-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview of Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-i-configure-certificates-on-zos-using-racf" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part I: Configure Certificates on z/OS using RACF
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part I: Configure Certificates on z/OS using RACF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-generate-the-certificate-authority-ca-signer-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Generate the Certificate Authority (CA) Signer Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-generate-the-mq-channel-initiator-chinit-personal-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Generate the MQ Channel Initiator (CHINIT) Personal Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-verify-the-ca-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Verify the CA Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-create-the-racf-key-ring-for-the-chinit-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Create the RACF Key Ring for the CHINIT ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-connect-the-ca-certificate-to-the-key-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Connect the CA Certificate to the Key Ring
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-connect-the-chinit-personal-certificate-to-the-key-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Connect the CHINIT Personal Certificate to the Key Ring
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-refresh-racf-in-storage-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Refresh RACF In-Storage Profiles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-verify-key-ring-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Verify Key Ring Contents
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-export-the-ca-signer-certificate-to-a-sequential-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Export the CA Signer Certificate to a Sequential Dataset
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-ii-configure-local-client-key-store-mutual-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part II: Configure Local Client Key Store &amp; Mutual Authentication
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part II: Configure Local Client Key Store &amp; Mutual Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-download-the-ca-certificate-to-your-workstation" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Download the CA Certificate to Your Workstation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-import-the-ca-certificate-into-the-client-truststore" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Import the CA Certificate into the Client Truststore
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-generate-a-client-key-pair-in-the-keystore" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Generate a Client Key Pair in the Keystore
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-create-a-certificate-signing-request-csr" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Create a Certificate Signing Request (CSR)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-upload-the-csr-to-a-zos-sequential-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Upload the CSR to a z/OS Sequential Dataset
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-sign-the-client-certificate-with-racf-ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Sign the Client Certificate with RACF CA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-export-the-signed-client-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Export the Signed Client Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-download-the-signed-certificate-to-your-workstation" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Download the Signed Certificate to Your Workstation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-import-the-signed-certificate-back-into-the-client-keystore" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Import the Signed Certificate Back into the Client Keystore
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-iii-configure-queue-manager-and-channel-settings-on-zos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part III: Configure Queue Manager and Channel Settings on z/OS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part III: Configure Queue Manager and Channel Settings on z/OS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-configure-the-key-ring-and-certificate-label-on-the-queue-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Configure the Key Ring and Certificate Label on the Queue Manager
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-configure-the-svrconn-channel-for-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Configure the SVRCONN Channel for TLS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-refresh-security-settings-on-the-channel-initiator" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Refresh Security Settings on the Channel Initiator
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-iv-test-with-a-java-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part IV: Test with a Java Application
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part IV: Test with a Java Application">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-java-test-application-tlscheckjava" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Java Test Application (TlsCheck.java)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-compile-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Compile the Application
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-run-the-test-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Run the Test Application
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      Troubleshooting Guide
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../newqmdev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Configuring a New Queue Manager Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connectivity to Lab Environment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparing-offloading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comparing Offloading Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kafka-bindings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kafka via Bindings Mode Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kafka-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kafka via Client Connections Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Logging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mp1b/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MP1B Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../treasurehunt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MQ Treasure Hunt
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qm_upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Queue Manager Upgrade Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qsg_bp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Queue Sharing Best Practices
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queue-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Queue Statistics Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streaming-queues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Streaming Queues Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../securitylab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../triggering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Triggering Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Archived Materials
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    MQSMF Blog
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            MQSMF Blog
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Blog/CF%20calls%20Generated%20by%20an%20MQGET%20Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CF Calls Generated by an MQGET Query
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Blog/MultipleQSGAndViews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multiple QSG And Views
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Blog/SMF%20data%20gathering%20suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SMF Data Gathering Suggestions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Blog/Symptoms%20that%20led%20to%20PD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Symptoms that led to problem determination
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Blog/Task%20record%20information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Task Record Information
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#audience-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      Audience Level
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview-of-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview of Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-i-configure-certificates-on-zos-using-racf" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part I: Configure Certificates on z/OS using RACF
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part I: Configure Certificates on z/OS using RACF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-generate-the-certificate-authority-ca-signer-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Generate the Certificate Authority (CA) Signer Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-generate-the-mq-channel-initiator-chinit-personal-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Generate the MQ Channel Initiator (CHINIT) Personal Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-verify-the-ca-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Verify the CA Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-create-the-racf-key-ring-for-the-chinit-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Create the RACF Key Ring for the CHINIT ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-connect-the-ca-certificate-to-the-key-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Connect the CA Certificate to the Key Ring
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-connect-the-chinit-personal-certificate-to-the-key-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Connect the CHINIT Personal Certificate to the Key Ring
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-refresh-racf-in-storage-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Refresh RACF In-Storage Profiles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-verify-key-ring-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Verify Key Ring Contents
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-export-the-ca-signer-certificate-to-a-sequential-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Export the CA Signer Certificate to a Sequential Dataset
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-ii-configure-local-client-key-store-mutual-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part II: Configure Local Client Key Store &amp; Mutual Authentication
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part II: Configure Local Client Key Store &amp; Mutual Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-download-the-ca-certificate-to-your-workstation" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Download the CA Certificate to Your Workstation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-import-the-ca-certificate-into-the-client-truststore" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Import the CA Certificate into the Client Truststore
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-generate-a-client-key-pair-in-the-keystore" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Generate a Client Key Pair in the Keystore
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-create-a-certificate-signing-request-csr" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Create a Certificate Signing Request (CSR)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-upload-the-csr-to-a-zos-sequential-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Upload the CSR to a z/OS Sequential Dataset
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-sign-the-client-certificate-with-racf-ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Sign the Client Certificate with RACF CA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-export-the-signed-client-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Export the Signed Client Certificate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-download-the-signed-certificate-to-your-workstation" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Download the Signed Certificate to Your Workstation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-import-the-signed-certificate-back-into-the-client-keystore" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Import the Signed Certificate Back into the Client Keystore
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-iii-configure-queue-manager-and-channel-settings-on-zos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part III: Configure Queue Manager and Channel Settings on z/OS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part III: Configure Queue Manager and Channel Settings on z/OS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-configure-the-key-ring-and-certificate-label-on-the-queue-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Configure the Key Ring and Certificate Label on the Queue Manager
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-configure-the-svrconn-channel-for-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Configure the SVRCONN Channel for TLS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-refresh-security-settings-on-the-channel-initiator" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Refresh Security Settings on the Channel Initiator
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-iv-test-with-a-java-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part IV: Test with a Java Application
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part IV: Test with a Java Application">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-java-test-application-tlscheckjava" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Java Test Application (TlsCheck.java)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-compile-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Compile the Application
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-run-the-test-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Run the Test Application
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      Troubleshooting Guide
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="using-ssltls-with-ibm-mq-for-zos">Using SSL/TLS with IBM MQ for z/OS</h1>
+<h3 id="audience-level">Audience Level</h3>
+<p>Intermediate to Advanced — z/OS Systems Programmers, MQ Administrators, Application Developers.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Access to z/OS with TSO/ISPF and RACF permissions (<code>IRR.DIGTCERT.*</code> in class <code>FACILITY</code>).</li>
+<li>Access to z/OS OpenSSH (sftp).</li>
+<li>Workstation with Java JDK 17+ (<code>keytool</code>, <code>javac</code>, <code>java</code>).</li>
+<li><code>com.ibm.mq.allclient.jar</code> (or Jakarta client Maven dependency).</li>
+</ul>
+<hr />
+<h2 id="overview-of-architecture">Overview of Architecture</h2>
+<div class="highlight"><pre><span></span><code>+--------------------------------------------------------------------------+
+| z/OS (RACF)                                                              |
+|                                                                          |
+|  [ CERTAUTH: &#39;MQ CA&#39; ] (Root CA, self-signed)                            |
+|       |                                                                  |
+|       +---&gt; Signs CHINIT Cert:  &#39;ZQS1 CHIN&#39;  --&gt; connected to KeyRing    |
+|       |                                                                  |
+|       +---&gt; Signs Client Cert:  &#39;USER1&#39;      --&gt; exported back to client |
+|                                                                          |
+|  Key Ring: &#39;ZQS1.KeyRing&#39; (owned by CHINIT user ID, e.g. SYSPROG)        |
+|    - &#39;ZQS1 CHIN&#39; (USAGE PERSONAL, DEFAULT)                               |
+|    - &#39;MQ CA&#39;     (USAGE CERTAUTH)                                        |
++--------------------------------------------------------------------------+
+                                    |
+            TLS Handshake (Cipher: ECDHE_RSA_AES_128_CBC_SHA256)
+            Mutual Authentication (SSLCAUTH=REQUIRED)
+                                    |
++--------------------------------------------------------------------------+
+| Client Workstation (USER1.jks)                                           |
+|                                                                          |
+|  Keystore / Truststore: USER1.jks                                        |
+|    - &#39;mq ca&#39; (trustedCertEntry, imported from RACF CERTAUTH)             |
+|    - &#39;user1&#39; (PrivateKeyEntry, signed by &#39;MQ CA&#39; via CSR)                |
++--------------------------------------------------------------------------+
+</code></pre></div>
+<hr />
+<h2 id="part-i-configure-certificates-on-zos-using-racf">Part I: Configure Certificates on z/OS using RACF</h2>
+<p>Run all RACDCERT commands from TSO/E or an authorized batch job.</p>
+<blockquote>
+<p><strong>Tech-Tip:</strong> RACF labels, ring names, and certificate DN attributes are <strong>case-sensitive</strong>. Use straight ASCII quotes (<code>'</code>), not curly/smart quotes (<code>‘ ’</code>).</p>
+</blockquote>
+<h3 id="1-generate-the-certificate-authority-ca-signer-certificate">1. Generate the Certificate Authority (CA) Signer Certificate</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT CERTAUTH GENCERT -
+  SUBJECTSDN(CN(&#39;MQ CA&#39;) OU(&#39;WSC&#39;) O(&#39;IBM&#39;) C(&#39;US&#39;)) -
+  WITHLABEL(&#39;MQ CA&#39;) -
+  KEYUSAGE(CERTSIGN) -
+  NOTAFTER(DATE(2030/12/31))
+</code></pre></div>
+<h3 id="2-generate-the-mq-channel-initiator-chinit-personal-certificate">2. Generate the MQ Channel Initiator (CHINIT) Personal Certificate</h3>
+<p>Create the queue manager's certificate, signed by the CA created in step 1.</p>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(SYSPROG) GENCERT -
+  SUBJECTSDN(CN(&#39;ZQS1 CHIN&#39;) OU(&#39;ATS&#39;) O(&#39;IBM&#39;) C(&#39;US&#39;)) -
+  WITHLABEL(&#39;ZQS1 CHIN&#39;) -
+  SIGNWITH(CERTAUTH LABEL(&#39;MQ CA&#39;)) -
+  NOTAFTER(DATE(2029/12/31))
+</code></pre></div>
+<blockquote>
+<p><strong>Tech-Tip:</strong> <code>ID(SYSPROG)</code> must specify the user ID that the MQ CHINIT started task runs under. The CA must expire <strong>after</strong> any certificates it signs.</p>
+</blockquote>
+<h3 id="3-verify-the-ca-certificate">3. Verify the CA Certificate</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT CERTAUTH LIST(LABEL(&#39;MQ CA&#39;))
+</code></pre></div>
+<p>Verify that <code>Status</code> is <code>TRUST</code>, <code>Key Usage</code> includes <code>CERTSIGN</code>, and <code>Private Key: YES</code>.</p>
+<h3 id="4-create-the-racf-key-ring-for-the-chinit-id">4. Create the RACF Key Ring for the CHINIT ID</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(SYSPROG) ADDRING(ZQS1.KeyRing)
+</code></pre></div>
+<blockquote>
+<p><strong>Tech-Tip:</strong> The key ring must be owned by the CHINIT user ID (<code>SYSPROG</code>). If multiple queue managers share an ID, create distinct ring names (e.g. <code>ZQS1.KeyRing</code>, <code>ZQS2.KeyRing</code>).</p>
+</blockquote>
+<h3 id="5-connect-the-ca-certificate-to-the-key-ring">5. Connect the CA Certificate to the Key Ring</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(SYSPROG) CONNECT(RING(ZQS1.KeyRing) CERTAUTH LABEL(&#39;MQ CA&#39;) USAGE(CERTAUTH))
+</code></pre></div>
+<h3 id="6-connect-the-chinit-personal-certificate-to-the-key-ring">6. Connect the CHINIT Personal Certificate to the Key Ring</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(SYSPROG) CONNECT(RING(ZQS1.KeyRing) ID(SYSPROG) LABEL(&#39;ZQS1 CHIN&#39;) USAGE(PERSONAL) DEFAULT)
+</code></pre></div>
+<blockquote>
+<p><strong>Tech-Tip:</strong> The <code>DEFAULT</code> parameter designates this certificate as the default presented by CHINIT when no channel-specific <code>CERTLABL</code> overrides it.</p>
+</blockquote>
+<h3 id="7-refresh-racf-in-storage-profiles">7. Refresh RACF In-Storage Profiles</h3>
+<div class="highlight"><pre><span></span><code>SETROPTS RACLIST(DIGTCERT, DIGTRING) REFRESH
+</code></pre></div>
+<blockquote>
+<p><strong>Critical:</strong> Always run <code>SETROPTS REFRESH</code> after creating, altering, or connecting certificates/rings, otherwise RACF will serve stale in-memory data to the queue manager.</p>
+</blockquote>
+<h3 id="8-verify-key-ring-contents">8. Verify Key Ring Contents</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(SYSPROG) LISTRING(ZQS1.KeyRing)
+</code></pre></div>
+<p>Confirm that:
+- <code>ZQS1 CHIN</code> is listed with <code>Usage: PERSONAL</code> and <code>Default: YES</code>.
+- <code>MQ CA</code> is listed with <code>Usage: CERTAUTH</code>.</p>
+<h3 id="9-export-the-ca-signer-certificate-to-a-sequential-dataset">9. Export the CA Signer Certificate to a Sequential Dataset</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT CERTAUTH EXPORT(LABEL(&#39;MQ CA&#39;)) DSN(&#39;USER1.MQ.CACERT.CER&#39;) FORMAT(CERTB64)
+</code></pre></div>
+<hr />
+<h2 id="part-ii-configure-local-client-key-store-mutual-authentication">Part II: Configure Local Client Key Store &amp; Mutual Authentication</h2>
+<h3 id="1-download-the-ca-certificate-to-your-workstation">1. Download the CA Certificate to Your Workstation</h3>
+<p>Open an <code>sftp</code> session to z/OS:</p>
+<div class="highlight"><pre><span></span><code>sftp user1@zos-ip-address
+sftp&gt; cd //&#39;USER1&#39;
+sftp&gt; ls /+mode=text
+sftp&gt; get MQ.CACERT.CER mq.cacert.cer
+sftp&gt; exit
+</code></pre></div>
+<blockquote>
+<p><strong>Tech-Tip (PEM Line Breaks):</strong> If <code>keytool</code> fails with <code>Input not an X.509 certificate</code>, the Base64 lines may have lost line breaks during transfer. Run this one-liner on macOS/Linux to normalize the PEM:
+<div class="highlight"><pre><span></span><code><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;-----BEGIN CERTIFICATE-----&quot;</span>
+<span class="w">  </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;s/-----BEGIN CERTIFICATE-----//&#39;</span><span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;s/-----END CERTIFICATE-----//&#39;</span><span class="w"> </span>mq.cacert.cer<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39; \r\n&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>fold<span class="w"> </span>-w<span class="w"> </span><span class="m">64</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;-----END CERTIFICATE-----&quot;</span>
+<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>mq.cacert.pem
+</code></pre></div></p>
+</blockquote>
+<h3 id="2-import-the-ca-certificate-into-the-client-truststore">2. Import the CA Certificate into the Client Truststore</h3>
+<p><div class="highlight"><pre><span></span><code>keytool<span class="w"> </span>-importcert<span class="w"> </span>-v<span class="w"> </span>-trustcacerts<span class="w"> </span>-alias<span class="w"> </span><span class="s2">&quot;MQ CA&quot;</span><span class="w"> </span>-file<span class="w"> </span>mq.cacert.pem<span class="w"> </span>-keystore<span class="w"> </span>USER1.jks
+</code></pre></div>
+<em>(Enter a new keystore password when prompted, and type <code>yes</code> to trust the certificate).</em></p>
+<h3 id="3-generate-a-client-key-pair-in-the-keystore">3. Generate a Client Key Pair in the Keystore</h3>
+<div class="highlight"><pre><span></span><code>keytool<span class="w"> </span>-genkeypair<span class="w"> </span>-alias<span class="w"> </span><span class="s2">&quot;USER1&quot;</span><span class="w"> </span>-dname<span class="w"> </span><span class="s2">&quot;CN=USER1, OU=WSC, O=IBM, C=US&quot;</span><span class="w"> </span>-keystore<span class="w"> </span>USER1.jks<span class="w"> </span>-keyalg<span class="w"> </span>RSA<span class="w"> </span>-keysize<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-validity<span class="w"> </span><span class="m">365</span>
+</code></pre></div>
+<h3 id="4-create-a-certificate-signing-request-csr">4. Create a Certificate Signing Request (CSR)</h3>
+<div class="highlight"><pre><span></span><code>keytool<span class="w"> </span>-certreq<span class="w"> </span>-alias<span class="w"> </span><span class="s2">&quot;USER1&quot;</span><span class="w"> </span>-file<span class="w"> </span>certreq.cer<span class="w"> </span>-keystore<span class="w"> </span>USER1.jks
+</code></pre></div>
+<h3 id="5-upload-the-csr-to-a-zos-sequential-dataset">5. Upload the CSR to a z/OS Sequential Dataset</h3>
+<div class="highlight"><pre><span></span><code>sftp user1@zos-ip-address
+sftp&gt; cd //&#39;USER1&#39;
+sftp&gt; ls /+mode=text,lrecl=256,recfm=vb,blksize=0
+sftp&gt; put certreq.cer CERTREQ.CER
+sftp&gt; exit
+</code></pre></div>
+<p><em>(Alternatively, if uploading into USS, convert with <code>iconv -f ISO8859-1 -t IBM-1047 certreq.cer &gt; certreq.ebc</code> and copy with <code>cp -T certreq.ebc "//'USER1.CERTREQ.CER'"</code>).</em></p>
+<h3 id="6-sign-the-client-certificate-with-racf-ca">6. Sign the Client Certificate with RACF CA</h3>
+<p>Run the following in TSO:</p>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(USER1) GENCERT(&#39;USER1.CERTREQ.CER&#39;) -
+  SIGNWITH(CERTAUTH LABEL(&#39;MQ CA&#39;)) -
+  WITHLABEL(&#39;USER1&#39;) -
+  NOTAFTER(DATE(2029/12/31))
+</code></pre></div>
+<h3 id="7-export-the-signed-client-certificate">7. Export the Signed Client Certificate</h3>
+<div class="highlight"><pre><span></span><code>RACDCERT ID(USER1) EXPORT(LABEL(&#39;USER1&#39;)) DSN(&#39;USER1.CERT.CER&#39;) FORMAT(CERTB64)
+</code></pre></div>
+<h3 id="8-download-the-signed-certificate-to-your-workstation">8. Download the Signed Certificate to Your Workstation</h3>
+<div class="highlight"><pre><span></span><code>sftp user1@zos-ip-address
+sftp&gt; cd //&#39;USER1&#39;
+sftp&gt; ls /+mode=text
+sftp&gt; get CERT.CER user1.signed.cer
+sftp&gt; exit
+</code></pre></div>
+<p><em>(Format line breaks if needed as in Step 1 to produce <code>user1.signed.pem</code>).</em></p>
+<h3 id="9-import-the-signed-certificate-back-into-the-client-keystore">9. Import the Signed Certificate Back into the Client Keystore</h3>
+<div class="highlight"><pre><span></span><code>keytool<span class="w"> </span>-importcert<span class="w"> </span>-v<span class="w"> </span>-alias<span class="w"> </span><span class="s2">&quot;USER1&quot;</span><span class="w"> </span>-file<span class="w"> </span>user1.signed.pem<span class="w"> </span>-keystore<span class="w"> </span>USER1.jks
+</code></pre></div>
+<p>Verify that keytool displays: <strong><code>Certificate reply was installed in keystore</code></strong>.</p>
+<hr />
+<h2 id="part-iii-configure-queue-manager-and-channel-settings-on-zos">Part III: Configure Queue Manager and Channel Settings on z/OS</h2>
+<p>Issue these MQSC commands via ISPF (e.g. CSQOREXX), batch SQSAMP(CSQ4INP2), or MQ Explorer:</p>
+<h3 id="1-configure-the-key-ring-and-certificate-label-on-the-queue-manager">1. Configure the Key Ring and Certificate Label on the Queue Manager</h3>
+<div class="highlight"><pre><span></span><code>ALTER QMGR SSLKEYR(&#39;ZQS1.KeyRing&#39;) CERTLABL(&#39;ZQS1 CHIN&#39;) SSLTASKS(5)
+</code></pre></div>
+<blockquote>
+<p><strong>Tech-Tip:</strong> If the key ring is owned by a different ID than the CHINIT default, specify <code>'USERID/ZQS1.KeyRing'</code>. Setting <code>CERTLABL('ZQS1 CHIN')</code> ensures MQ uses the exact certificate label created in RACF rather than defaulting to <code>ibmWebSphereMQ&lt;QMGR&gt;</code>.</p>
+</blockquote>
+<h3 id="2-configure-the-svrconn-channel-for-tls">2. Configure the SVRCONN Channel for TLS</h3>
+<div class="highlight"><pre><span></span><code>DEFINE CHANNEL(&#39;JAK.SVRCONN&#39;) CHLTYPE(SVRCONN) +
+  TRPTYPE(TCP) +
+  SSLCIPH(ECDHE_RSA_AES_128_CBC_SHA256) +
+  SSLCAUTH(REQUIRED) +
+  CERTLABL(&#39;ZQS1 CHIN&#39;) +
+  REPLACE
+</code></pre></div>
+<blockquote>
+<p><strong>Tech-Tip (Cipher Mapping):</strong>
+| MQ <code>SSLCIPH</code> Value | Java JSSE <code>SSL_CIPHER_SUITE</code> Value |
+|---|---|
+| <code>ECDHE_RSA_AES_128_CBC_SHA256</code> | <code>TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256</code> |
+| <code>ECDHE_RSA_AES_256_CBC_SHA384</code> | <code>TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384</code> |
+| <code>TLS_RSA_WITH_AES_128_CBC_SHA256</code> | <code>TLS_RSA_WITH_AES_128_CBC_SHA256</code> |
+| <code>TLS_RSA_WITH_AES_256_CBC_SHA256</code> | <code>TLS_RSA_WITH_AES_256_CBC_SHA256</code> |</p>
+</blockquote>
+<h3 id="3-refresh-security-settings-on-the-channel-initiator">3. Refresh Security Settings on the Channel Initiator</h3>
+<div class="highlight"><pre><span></span><code>REFRESH SECURITY TYPE(SSL)
+</code></pre></div>
+<p><em>(If modifying <code>SSLTASKS</code> for the first time, restart CHINIT with <code>/ZQS1 STOP CHINIT</code> followed by <code>/ZQS1 START CHINIT</code>).</em></p>
+<hr />
+<h2 id="part-iv-test-with-a-java-application">Part IV: Test with a Java Application</h2>
+<h3 id="1-java-test-application-tlscheckjava">1. Java Test Application (<code>TlsCheck.java</code>)</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Hashtable</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.ibm.mq.MQQueueManager</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.ibm.mq.constants.MQConstants</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TlsCheck</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Usage: java TlsCheck &lt;host&gt; &lt;port&gt; &lt;channel&gt; &lt;qmgr&gt; &lt;ciphersuite&gt; [user] [password]&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">args</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">qmgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">cipherSuite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="mi">4</span><span class="o">]</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Hashtable</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Hashtable</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">TRANSPORT_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">MQConstants</span><span class="p">.</span><span class="na">TRANSPORT_MQSERIES_CLIENT</span><span class="p">);</span>
+<span class="w">        </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">HOST_NAME_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">host</span><span class="p">);</span>
+<span class="w">        </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">PORT_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">);</span>
+<span class="w">        </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">CHANNEL_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">channel</span><span class="p">);</span>
+<span class="w">        </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">SSL_CIPHER_SUITE_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">cipherSuite</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">USE_MQCSP_AUTHENTICATION_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">            </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">USER_ID_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="mi">5</span><span class="o">]</span><span class="p">);</span>
+<span class="w">            </span><span class="n">props</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">MQConstants</span><span class="p">.</span><span class="na">PASSWORD_PROPERTY</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="mi">6</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">&quot;Connecting to %s(%d) QMGR=%s Channel=%s Cipher=%s...%n&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="n">qmgr</span><span class="p">,</span><span class="w"> </span><span class="n">channel</span><span class="p">,</span><span class="w"> </span><span class="n">cipherSuite</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">MQQueueManager</span><span class="w"> </span><span class="n">qm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MQQueueManager</span><span class="p">(</span><span class="n">qmgr</span><span class="p">,</span><span class="w"> </span><span class="n">props</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;SUCCESS: TLS connection established to &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">qm</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<span class="w">            </span><span class="n">qm</span><span class="p">.</span><span class="na">disconnect</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;FAILED: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">            </span><span class="n">e</span><span class="p">.</span><span class="na">printStackTrace</span><span class="p">();</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="2-compile-the-application">2. Compile the Application</h3>
+<div class="highlight"><pre><span></span><code>javac<span class="w"> </span>-cp<span class="w"> </span>com.ibm.mq.allclient.jar<span class="w"> </span>TlsCheck.java
+</code></pre></div>
+<h3 id="3-run-the-test-application">3. Run the Test Application</h3>
+<p>Because <code>SSLCAUTH(REQUIRED)</code> is enabled on the channel, you <strong>must</strong> supply both the truststore (containing <code>MQ CA</code>) and the keystore (containing <code>USER1</code> with its private key):</p>
+<div class="highlight"><pre><span></span><code>java<span class="w"> </span>-cp<span class="w"> </span>.:com.ibm.mq.allclient.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-Djavax.net.ssl.trustStore<span class="o">=</span>USER1.jks<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-Djavax.net.ssl.trustStorePassword<span class="o">=</span>changeit<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-Djavax.net.ssl.keyStore<span class="o">=</span>USER1.jks<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-Djavax.net.ssl.keyStorePassword<span class="o">=</span>changeit<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>TlsCheck<span class="w"> </span>zos-ip-address<span class="w"> </span><span class="m">1414</span><span class="w"> </span>JAK.SVRCONN<span class="w"> </span>ZQS1<span class="w"> </span>TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+</code></pre></div>
+<hr />
+<h2 id="troubleshooting-guide">Troubleshooting Guide</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom / Error</th>
+<th>Root Cause</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keytool error: Input not an X.509 certificate</code></td>
+<td>Missing newline characters after EBCDIC/ASCII dataset transfer.</td>
+<td>Format with <code>fold -w 64</code> and add explicit <code>-----BEGIN/END CERTIFICATE-----</code> headers.</td>
+</tr>
+<tr>
+<td><code>Illegal option: –genkeypair</code> or <code>–certreq</code></td>
+<td>Typographic en-dashes (<code>–</code>) or smart quotes (<code>“ ”</code>) pasted into terminal.</td>
+<td>Replace with standard ASCII hyphens (<code>-</code>) and straight quotes (<code>"</code>).</td>
+</tr>
+<tr>
+<td><code>MQRC 2397</code> (<code>MQRC_JSSE_ERROR</code>) / <code>Remote host terminated the handshake</code></td>
+<td>Queue manager cannot find or read its personal certificate (<code>CERTLABL</code>), or <code>SETROPTS REFRESH</code> was omitted.</td>
+<td>1. Check <code>DISPLAY QMGR CERTLABL SSLKEYR</code>.<br>2. Run <code>RACDCERT ID(SYSPROG) LISTRING(ZQS1.KeyRing)</code>.<br>3. Run <code>SETROPTS RACLIST(DIGTCERT, DIGTRING) REFRESH</code> and <code>/ZQS1 REFRESH SECURITY TYPE(SSL)</code>.<br>4. Check CHINIT job log for <code>CSQX635E</code> / <code>CSQX637E</code>.</td>
+</tr>
+<tr>
+<td><code>PKIX path building failed: unable to find valid certification path</code></td>
+<td>Client truststore does not contain the root CA (<code>MQ CA</code>), or certificate validity dates are invalid.</td>
+<td>Import <code>mq.cacert.pem</code> into <code>USER1.jks</code> with <code>-trustcacerts</code>. Verify clock sync between z/OS and client.</td>
+</tr>
+<tr>
+<td><code>AMQ9641: Remote CipherSpec error</code> / <code>CSQX641E</code></td>
+<td>Mismatch between MQ <code>SSLCIPH</code> and Java <code>SSL_CIPHER_SUITE</code>.</td>
+<td>Ensure Java uses the <code>TLS_...</code> name matching the channel's <code>SSLCIPH</code> (see mapping table in Part III).</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 IBM
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

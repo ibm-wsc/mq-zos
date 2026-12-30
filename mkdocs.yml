@@ -9,7 +9,6 @@ nav:
   - Connectivity to Lab Environment: connectivity.md
   - Comparing Offloading Lab: comparing-offloading.md
   - Kafka via Bindings Mode Lab: kafka-bindings.md
-  - Kafka via Client Connections Lab: kafka-client.md
   - Logging: logging.md
   - MP1B Lab: mp1b.md
   - MQ Treasure Hunt: treasurehunt.md

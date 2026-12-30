@@ -18,7 +18,7 @@
         <link rel="prev" href="../comparing-offloading/">
       
       
-        <link rel="next" href="../kafka-client/">
+        <link rel="next" href="../logging/">
       
       
       <link rel="icon" href="../assets/wsc-logo.png">
@@ -78,6 +78,11 @@
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
+      
+        
+        <a href="#lab-kafka-connect-mq-source-connector-on-zos-ibm-mq-v10" class="md-skip">
+          Skip to content
+        </a>
       
     </div>
     <div data-md-component="announce">
@@ -437,6 +442,21 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kafka via Bindings Mode Lab
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -450,28 +470,187 @@
 
       </a>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../kafka-client/" class="md-nav__link">
         
-  
-  
-  <span class="md-ellipsis">
-    Kafka via Client Connections Lab
-    
-  </span>
-  
 
-      </a>
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Variables
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-zos-rules-that-cause-most-of-the-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. z/OS rules that cause most of the problems
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-install-the-kafka-broker-for-the-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Install the Kafka Broker (for the lab)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-configure-the-broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Configure the broker
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-format-storage-and-start-the-broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Format storage and start the broker
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-set-up-the-connector-as-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Set up the connector as a plugin
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-configure-ibms-kafka-connect-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Configure IBM's Kafka Connect worker
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-configure-the-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Configure the connector
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-run-and-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Run and test
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Troubleshooting
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-restarting-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Restarting later
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Cleanup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Where to go next
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-known-limits-of-this-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Known limits of this lab
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-file-tree-and-what-we-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Appendix A: File tree and what we changed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-list-your-real-tree-to-compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      Appendix B: List your real tree to compare
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-additional-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Appendix C: Additional resources
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -711,10 +890,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
             
   
   
@@ -727,8 +906,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             MQSMF Blog
           </label>
@@ -873,6 +1052,178 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Variables
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-zos-rules-that-cause-most-of-the-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. z/OS rules that cause most of the problems
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-install-the-kafka-broker-for-the-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Install the Kafka Broker (for the lab)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-configure-the-broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Configure the broker
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-format-storage-and-start-the-broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Format storage and start the broker
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-set-up-the-connector-as-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Set up the connector as a plugin
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-configure-ibms-kafka-connect-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Configure IBM's Kafka Connect worker
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-configure-the-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Configure the connector
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-run-and-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Run and test
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Troubleshooting
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-restarting-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Restarting later
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Cleanup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Where to go next
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-known-limits-of-this-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Known limits of this lab
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-file-tree-and-what-we-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Appendix A: File tree and what we changed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-list-your-real-tree-to-compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      Appendix B: List your real tree to compare
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-additional-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Appendix C: Additional resources
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -891,9 +1242,290 @@
   
 
 
-  <h1>Kafka via Bindings Mode Lab</h1>
+<h1 id="lab-kafka-connect-mq-source-connector-on-zos-ibm-mq-v10">Lab: Kafka Connect MQ Source Connector on z/OS (IBM MQ v10)</h1>
+<p>Send messages from an IBM MQ queue on z/OS to a Kafka topic using the IBM-provided and supported <strong>Kafka Connect framework</strong> and <strong>MQ Source Connector</strong> included in IBM MQ for z/OS v10.</p>
+<p>In this demonstration, the Kafka broker runs from a downloaded Apache Kafka install, while <strong>Kafka Connect</strong> and the <strong>MQ Source Connector</strong> run from the IBM MQ v10 Connector Pack in z/OS UNIX System Services (USS).</p>
+<p>This lab is written for z/OS 3.1 with IBM Semeru Java 17 (or 21), MQ v10 (<code>HAV1000</code> Connector Pack), <code>kafka-connect-mq-source</code> 3.0.0, and Kafka 4.2.0.</p>
+<h2 id="1-prerequisites">1. Prerequisites</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What we used</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>z/OS USS shell</td>
+<td>z/OS 3.1</td>
+<td>A user ID with a home directory and enough disk</td>
+</tr>
+<tr>
+<td>Java 17 or later</td>
+<td><code>/usr/lpp/java/J17.0_64</code> (Semeru 17 or 21)</td>
+<td>Kafka 4.x needs Java 17+</td>
+</tr>
+<tr>
+<td>Kafka Broker</td>
+<td>Apache Kafka 4.2.0 (Scala 2.13)</td>
+<td>Needed only for the lab broker + CLI tools (<code>kafka-topics.sh</code>, <code>kafka-console-consumer.sh</code>)</td>
+</tr>
+<tr>
+<td>IBM MQ v10 + Connector Pack</td>
+<td><code>/usr/lpp/mqm/v1000</code> (FMID <code>HAV1000</code>)</td>
+<td>Includes both the MQ Source Connector (<code>3.0.0</code>) and the IBM-supported Kafka Connect runtime (<code>4.2.0</code>)</td>
+</tr>
+<tr>
+<td>Queue manager and queue</td>
+<td><code>ZQSX</code>, <code>TO.KAFKA</code></td>
+<td>Use your own names. The queue manager must run on the same LPAR as Connect (bindings mode)</td>
+</tr>
+<tr>
+<td>A way to PUT a text message</td>
+<td>Any</td>
+<td>For example an MQ utility or an application of your choice</td>
+</tr>
+<tr>
+<td>GNU Bash on z/OS</td>
+<td>GNU Bash 5.2 (IBM Open Enterprise Foundation for z/OS v1.1 or zopen)</td>
+<td>Required for Kafka startup scripts</td>
+</tr>
+</tbody>
+</table>
+<p>Check that the MQ Java/JNI files and the MQ v10 Connector Pack exist:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>/usr/lpp/mqm/v1000/java/lib/jms.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/usr/lpp/mqm/v1000/java/lib/com.ibm.mq.allclient.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/usr/lpp/mqm/v1000/java/lib/org.json.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/usr/lpp/mqm/v1000/java/lib/libmqjbnd64.so
 
+ls<span class="w"> </span>-l<span class="w"> </span>/usr/lpp/mqm/v1000/kafka-connect/source/kafka-connect-mq-source.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/usr/lpp/mqm/v1000/kafka-connect/sink/kafka-connect-mq-sink.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/usr/lpp/mqm/v1000/kafka-connect/xml-converter/kafka-connect-xml-converter.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/usr/lpp/mqm/v1000/kafka-connect/kafka-connect/bin/connect-standalone.sh
+</code></pre></div>
+<p>If your MQ is installed somewhere else, use that directory everywhere this lab says <code>/usr/lpp/mqm/v1000</code>.</p>
+<p>Your user ID also needs authority on the queue manager and the queue (<code>connect</code> and <code>get</code>).</p>
+<h2 id="2-variables">2. Variables</h2>
+<p>Set these at the top of every session. Change the first five to match your system.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">JAVA_HOME</span><span class="o">=</span>/usr/lpp/java/J17.0_64
+<span class="nb">export</span><span class="w"> </span><span class="nv">MQ_HOME</span><span class="o">=</span>/usr/lpp/mqm/v1000
+<span class="nb">export</span><span class="w"> </span><span class="nv">MQ_LIB</span><span class="o">=</span><span class="nv">$MQ_HOME</span>/java/lib
+<span class="nb">export</span><span class="w"> </span><span class="nv">QM_NAME</span><span class="o">=</span>ZQSX
+<span class="nb">export</span><span class="w"> </span><span class="nv">QUEUE_NAME</span><span class="o">=</span>TO.KAFKA
 
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$JAVA_HOME</span>/bin:<span class="nv">$PATH</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LIBPATH</span><span class="o">=</span><span class="nv">$MQ_LIB</span>:<span class="nv">$LIBPATH</span>
+
+<span class="c1"># Kafka Broker (downloaded separately for the lab)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LAB</span><span class="o">=</span><span class="nv">$HOME</span>/kafka-broker
+<span class="nb">export</span><span class="w"> </span><span class="nv">KAFKA_HOME</span><span class="o">=</span><span class="nv">$LAB</span>/kafka_2.13-4.2.0
+
+<span class="c1"># IBM-provided Kafka Connect framework &amp; Connector Pack</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MQ_KAFKA_CONNECT</span><span class="o">=</span><span class="nv">$MQ_HOME</span>/kafka-connect/kafka-connect
+<span class="nb">export</span><span class="w"> </span><span class="nv">MQ_CONNECTOR_SRC</span><span class="o">=</span><span class="nv">$MQ_HOME</span>/kafka-connect/source
+<span class="nb">export</span><span class="w"> </span><span class="nv">PLUGINS</span><span class="o">=</span><span class="nv">$HOME</span>/kafka-connect-plugins
+</code></pre></div>
+<p>Check Java:</p>
+<div class="highlight"><pre><span></span><code>java<span class="w"> </span>-version
+</code></pre></div>
+<p>It must say 17 or higher. If it says 1.8, the <code>JAVA_HOME</code> and <code>PATH</code> lines above did not take effect.</p>
+<p>To avoid retyping, put these lines in <code>~/.profile</code>.</p>
+<h2 id="3-zos-rules-that-cause-most-of-the-problems">3. z/OS rules that cause most of the problems</h2>
+<p>Read these first.</p>
+<ol>
+<li><strong>Know which files are EBCDIC vs. ASCII.</strong></li>
+<li>Files in the <strong>downloaded Apache Kafka broker</strong> (<code>$KAFKA_HOME/config/server.properties</code>) are ASCII (<code>ISO8859-1</code>). Before appending to them, run:
+     <div class="highlight"><pre><span></span><code>chtag<span class="w"> </span>-tc<span class="w"> </span>ISO8859-1<span class="w"> </span>&lt;file&gt;
+</code></pre></div>
+     Without the tag, appending with <code>printf &gt;&gt;</code> may write EBCDIC junk to the end of the file.</li>
+<li>Files in <strong>IBM MQ v10's Connector Pack</strong> (<code>$MQ_KAFKA_CONNECT/config/connect-standalone.properties</code> and <code>$MQ_KAFKA_CONNECT/bin/*.sh</code>) are pre-converted to <strong>EBCDIC (<code>IBM-1047</code>)</strong> for z/OS USS. Do <strong>not</strong> tag an <code>IBM-1047</code> file as <code>ISO8859-1</code> without converting it first.</li>
+<li><strong>Do not edit files under <code>/usr/lpp/mqm/v1000</code> directly.</strong> <code>/usr/lpp/mqm/v1000</code> is an SMP/E-managed (often read-only) product directory. Copy <code>connect-standalone.properties</code> and <code>mq-source.properties</code> to <code>$LAB/connect-data/</code> and edit your copies there.</li>
+<li><strong>Check what you wrote.</strong> After any edit, run <code>ls -T &lt;file&gt;</code> (shows the tag) and <code>grep -n &lt;key&gt; &lt;file&gt;</code> to see the line.</li>
+<li><strong>Each directory in <code>plugin.path</code> is a separate plugin.</strong> Put the connector JAR and its dependency JARs together in one subdirectory.</li>
+</ol>
+<h2 id="4-install-the-kafka-broker-for-the-lab">4. Install the Kafka Broker (for the lab)</h2>
+<p><em>(Note: IBM MQ v10 provides the Kafka Connect framework, not the Kafka broker itself. In production, point Connect to your existing Kafka/Confluent brokers and skip Sections 4–6.)</em></p>
+<p>Download and unpack Apache Kafka in <code>$LAB</code>. (Use the Apache Kafka downloads page for the current link.)</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$LAB</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$LAB</span>
+curl<span class="w"> </span>-O<span class="w"> </span>https://downloads.apache.org/kafka/4.2.0/kafka_2.13-4.2.0.tgz
+gzip<span class="w"> </span>-dc<span class="w"> </span>kafka_2.13-4.2.0.tgz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>-
+ls<span class="w"> </span><span class="nv">$KAFKA_HOME</span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</code></pre></div>
+<p>You should see scripts such as <code>kafka-server-start.sh</code> and <code>kafka-topics.sh</code>. If <code>curl</code> can't reach the internet from the LPAR, download on another machine and upload the file in <strong>binary</strong> mode.</p>
+<h2 id="5-configure-the-broker">5. Configure the broker</h2>
+<p>The Kafka package includes <code>config/server.properties</code> for a combined controller and broker (KRaft). Keep it and override three settings:</p>
+<ol>
+<li><code>log.dirs</code>: Tells the Kafka broker where to write persistent log segments for all topics.</li>
+<li><code>offsets.topic.num.partitions=1</code>: Sets the number of partitions for <code>__consumer_offsets</code> to 1.</li>
+<li><code>offsets.topic.replication.factor=1</code>: Sets the replication factor for <code>__consumer_offsets</code> to 1.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$KAFKA_HOME</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$LAB</span>/kafka-data
+chtag<span class="w"> </span>-tc<span class="w"> </span>ISO8859-1<span class="w"> </span>config/server.properties
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;\nlog.dirs=%s\noffsets.topic.num.partitions=1\noffsets.topic.replication.factor=1\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LAB</span><span class="s2">/kafka-data&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>config/server.properties
+grep<span class="w"> </span>-n<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;log.dirs|offsets.topic&quot;</span><span class="w"> </span>config/server.properties
+</code></pre></div>
+<p><code>grep</code> should show your three new lines at the bottom (and the old <code>log.dirs</code> line above them, which is fine).</p>
+<h2 id="6-format-storage-and-start-the-broker">6. Format storage and start the broker</h2>
+<p>Format once:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$KAFKA_HOME</span>
+<span class="nv">CLUSTER_ID</span><span class="o">=</span><span class="k">$(</span>bin/kafka-storage.sh<span class="w"> </span>random-uuid<span class="k">)</span>
+bin/kafka-storage.sh<span class="w"> </span>format<span class="w"> </span>-t<span class="w"> </span><span class="nv">$CLUSTER_ID</span><span class="w"> </span>-c<span class="w"> </span>config/server.properties<span class="w"> </span>--standalone
+</code></pre></div>
+<p><code>--standalone</code> is required for a single node. Without it you get: <code>Because controller.quorum.voters is not set on this controller, you must specify one of the following: --standalone, --initial-controllers, or --no-initial-controllers.</code></p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LAB</span>/kafka-data
+cat<span class="w"> </span><span class="nv">$LAB</span>/kafka-data/meta.properties
+</code></pre></div>
+<p>You should see <code>meta.properties</code> with a <code>cluster.id</code>.</p>
+<p>Start the broker in its own session (<strong>Session A</strong>, with the variables from Section 2 set). Leave it running:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$KAFKA_HOME</span>
+bin/kafka-server-start.sh<span class="w"> </span>config/server.properties
+</code></pre></div>
+<p>Wait for <code>Kafka Server started</code>. The broker listens on <code>localhost:9092</code>.</p>
+<p>In a second session (<strong>Session B</strong>), create the topic:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$KAFKA_HOME</span>
+bin/kafka-topics.sh<span class="w"> </span>--bootstrap-server<span class="w"> </span>localhost:9092<span class="w"> </span>--create<span class="w"> </span>--topic<span class="w"> </span>FROM.MQ
+bin/kafka-topics.sh<span class="w"> </span>--bootstrap-server<span class="w"> </span>localhost:9092<span class="w"> </span>--list
+</code></pre></div>
+<h2 id="7-set-up-the-connector-as-a-plugin">7. Set up the connector as a plugin</h2>
+<p>The MQ Source Connector JAR shipped in <code>/usr/lpp/mqm/v1000/kafka-connect/source</code> is <strong>thin</strong> (it contains no <code>javax.jms</code> and no <code>com.ibm.mq</code> classes). You must place the local MQ Java/JMS dependencies next to it in your plugin directory.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$PLUGINS</span>/mq-source-plugin
+cp<span class="w"> </span><span class="nv">$MQ_CONNECTOR_SRC</span>/kafka-connect-mq-source.jar<span class="w"> </span><span class="nv">$PLUGINS</span>/mq-source-plugin/
+cp<span class="w"> </span><span class="nv">$MQ_LIB</span>/jms.jar<span class="w">                               </span><span class="nv">$PLUGINS</span>/mq-source-plugin/
+cp<span class="w"> </span><span class="nv">$MQ_LIB</span>/com.ibm.mq.allclient.jar<span class="w">              </span><span class="nv">$PLUGINS</span>/mq-source-plugin/
+cp<span class="w"> </span><span class="nv">$MQ_LIB</span>/org.json.jar<span class="w">                          </span><span class="nv">$PLUGINS</span>/mq-source-plugin/
+ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$PLUGINS</span>/mq-source-plugin
+</code></pre></div>
+<p>What each dependency is for:
+- <code>jms.jar</code> is the <code>javax.jms</code> API. Do <strong>not</strong> use <code>jakarta.jms-api.jar</code>. The connector needs the <code>javax.*</code> package.
+- <code>com.ibm.mq.allclient.jar</code> is the MQ classes, including the JMS provider.
+- <code>org.json.jar</code> is needed when the MQ connection is created (<code>NoClassDefFoundError: org.json.JSONException</code>).</p>
+<p>Don't leave another copy of the connector JAR directly in <code>$PLUGINS</code>. A duplicate causes two plugins with the same class.</p>
+<h2 id="8-configure-ibms-kafka-connect-worker">8. Configure IBM's Kafka Connect worker</h2>
+<p>Copy <code>connect-standalone.properties</code> from the read-only IBM MQ v10 directory into a writable <code>$LAB/connect-data</code> directory. Because IBM's shipped file is already <code>IBM-1047</code> (EBCDIC), tag it as <code>IBM-1047</code> and append:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$LAB</span>/connect-data
+cp<span class="w"> </span><span class="nv">$MQ_KAFKA_CONNECT</span>/config/connect-standalone.properties<span class="w"> </span><span class="nv">$LAB</span>/connect-data/connect-standalone.properties
+chtag<span class="w"> </span>-tc<span class="w"> </span>IBM-1047<span class="w"> </span><span class="nv">$LAB</span>/connect-data/connect-standalone.properties
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;\nplugin.path=%s\noffset.storage.file.filename=%s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PLUGINS</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LAB</span><span class="s2">/connect-data/connect.offsets&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nv">$LAB</span>/connect-data/connect-standalone.properties
+grep<span class="w"> </span>-n<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;bootstrap.servers|plugin.path|offset.storage&quot;</span><span class="w"> </span><span class="nv">$LAB</span>/connect-data/connect-standalone.properties
+</code></pre></div>
+<p><code>bootstrap.servers</code> should already be <code>localhost:9092</code> in the shipped file. The default offsets file is under <code>/tmp</code>, so our appended line overrides it.</p>
+<p>Optional: add <code>plugin.discovery=only_scan</code> the same way to remove a cosmetic warning about the connector having no ServiceLoader manifest.</p>
+<h2 id="9-configure-the-connector">9. Configure the connector</h2>
+<p>Copy the sample <code>mq-source.properties</code> shipped with IBM MQ v10 into <code>$LAB/connect-data</code>:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span><span class="nv">$MQ_CONNECTOR_SRC</span>/mq-source.properties<span class="w"> </span><span class="nv">$LAB</span>/connect-data/mq-source.properties
+</code></pre></div>
+<p>Open <code>$LAB/connect-data/mq-source.properties</code> in <code>vi</code>:</p>
+<div class="highlight"><pre><span></span><code>vi<span class="w"> </span><span class="nv">$LAB</span>/connect-data/mq-source.properties
+</code></pre></div>
+<p>Locate and update the following settings:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Kafka topic to publish messages to</span>
+<span class="na">topic</span><span class="o">=</span><span class="s">FROM.MQ</span>
+
+<span class="c1"># Target MQ Queue Manager and Queue</span>
+<span class="na">mq.queue.manager</span><span class="o">=</span><span class="s">ZQSX</span>
+<span class="na">mq.queue</span><span class="o">=</span><span class="s">TO.KAFKA</span>
+
+<span class="c1"># Connection mode: &#39;bindings&#39; for local z/OS cross-memory, or &#39;client&#39; for TCP/IP</span>
+<span class="na">mq.connection.mode</span><span class="o">=</span><span class="s">bindings</span>
+</code></pre></div>
+<p><em>(Ensure <code>mq.connection.name.list</code> and <code>mq.channel.name</code> are blank or commented out when using <code>bindings</code> mode.)</em></p>
+<p>Save and exit <code>vi</code> (<code>:wq</code>).</p>
+<p>For full list of parameters, see: <a href="https://ibm.github.io/event-automation/es/connecting/mq/">Event Automation docs</a></p>
+<h2 id="10-run-and-test">10. Run and test</h2>
+<p><strong>Session A</strong>: broker (already running from Section 6).</p>
+<p><strong>Session B</strong>: Start Kafka Connect using <strong>IBM's shipped runtime</strong> (<code>$MQ_KAFKA_CONNECT/bin/connect-standalone.sh</code>) and your writable config files. Variables from Section 2 must be set, including <code>LIBPATH</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$MQ_KAFKA_CONNECT</span>
+bin/connect-standalone.sh<span class="w"> </span><span class="nv">$LAB</span>/connect-data/connect-standalone.properties<span class="w"> </span><span class="nv">$LAB</span>/connect-data/mq-source.properties
+</code></pre></div>
+<p>The log is long. Look for these two lines near the end:</p>
+<div class="highlight"><pre><span></span><code>Connection to MQ established
+Source task finished initialization and start
+</code></pre></div>
+<p><strong>Session C</strong>: check the connector and task:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8083/connectors/mq-source/status
+</code></pre></div>
+<p>Expect <code>"state":"RUNNING"</code> for both the connector and task <code>0</code>.</p>
+<p>Now put some text messages on <code>TO.KAFKA</code> with your MQ tool of choice. The connector reads them destructively, so each message leaves the queue.</p>
+<p>You should see lines like <code>Committing offsets for 1 acknowledged messages</code> in the Connect log.</p>
+<p>Read them from Kafka. Because the terminal and Java disagree about ASCII and EBCDIC, convert the output:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$KAFKA_HOME</span>
+bin/kafka-console-consumer.sh<span class="w"> </span>--bootstrap-server<span class="w"> </span>localhost:9092<span class="w"> </span>--topic<span class="w"> </span>FROM.MQ<span class="w"> </span>--from-beginning<span class="w"> </span>--timeout-ms<span class="w"> </span><span class="m">15000</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>iconv<span class="w"> </span>-f<span class="w"> </span>ISO8859-1<span class="w"> </span>-t<span class="w"> </span>IBM-1047
+</code></pre></div>
+<p>Success: your messages appear in the consumer output.</p>
+<h2 id="11-troubleshooting">11. Troubleshooting</h2>
+<p>When asking someone for help, paste only the <code>ERROR</code> and <code>WARN</code> lines and the first 5 to 10 lines of the stack trace. The startup config dumps are very long and rarely useful.</p>
+<h2 id="12-restarting-later">12. Restarting later</h2>
+<p>All state is under your home directory, so you only need to restart processes. Don't format storage or create the topic again.</p>
+<ol>
+<li>Session A, broker: <code>cd $KAFKA_HOME &amp;&amp; bin/kafka-server-start.sh config/server.properties</code></li>
+<li>Session B, Connect: <code>cd $MQ_KAFKA_CONNECT &amp;&amp; bin/connect-standalone.sh $LAB/connect-data/connect-standalone.properties $LAB/connect-data/mq-source.properties</code></li>
+<li>Check: <code>curl -s http://localhost:8083/connectors/mq-source/status</code></li>
+</ol>
+<p>Stop each one with Ctrl+C in its own session. Don't use <code>kill</code> or <code>pkill</code> by process name, as that can hit other people's Kafka processes on a shared LPAR. To see your own leftovers: <code>ps -u $USER -o pid,args | grep -i kafka | grep -v grep</code>.</p>
+<h2 id="13-cleanup">13. Cleanup</h2>
+<p>Everything this lab created is under these paths. Remove them only when you are done:</p>
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$LAB</span><span class="w"> </span><span class="nv">$PLUGINS</span>
+</code></pre></div>
+<p>This deletes the lab broker install, broker data, Connect configs/offsets, and the plugin directory. It does not touch <code>/usr/lpp/mqm/v1000</code> or MQ. Messages the connector already consumed are not put back on the queue.</p>
+<h2 id="14-where-to-go-next">14. Where to go next</h2>
+<ul>
+<li>Switch to <code>client</code> connection mode for a queue manager on another system, with TLS and a user ID and password.</li>
+<li>Raise <code>tasks.max</code> or run Connect in distributed mode (<code>connect-distributed.sh</code>) for more throughput <strong>(not tested here)</strong>.</li>
+<li>Use a different record builder, a JSON converter, or the <strong>Kafka Connect XML Converter</strong> (<code>/usr/lpp/mqm/v1000/kafka-connect/xml-converter/kafka-connect-xml-converter.jar</code>, also shipped in the MQ v10 Connector Pack) for structured/XML messages. To use the XML converter with this plugin, copy <code>kafka-connect-xml-converter.jar</code> into <code>$PLUGINS/mq-source-plugin/</code>.</li>
+<li>Keep your broker/Connect data somewhere that survives an IPL. Home directory data survives. <code>/tmp</code> may not.</li>
+</ul>
+<h2 id="15-known-limits-of-this-lab">15. Known limits of this lab</h2>
+<ul>
+<li>Single broker, single Connect worker, one task, plaintext connections. Use this for learning, not production.</li>
+<li>Tested with the exact versions listed at the top. Other versions may need different dependency JARs.</li>
+</ul>
+<hr />
+<h2 id="appendix-a-file-tree-and-what-we-changed">Appendix A: File tree and what we changed</h2>
+<p>Paths use <code>$HOME</code> as in the lab. Names in brackets are EDITED, COPIED, or NEW.</p>
+<div class="highlight"><pre><span></span><code>$HOME
+├── kafka-broker/                                 Lab broker &amp; writable Connect configs
+│   ├── kafka_2.13-4.2.0/                         KAFKA_HOME (broker + CLI tools only)
+│   │   ├── bin/                                  scripts, not edited
+│   │   ├── libs/                                 Kafka JARs, not edited
+│   │   └── config/
+│   │       └── server.properties                 [EDITED] log.dirs, offsets.topic.*
+│   ├── kafka-data/                               [NEW] broker data (log.dirs)
+│   │   ├── meta.properties
+│   │   ├── __cluster_metadata-0/
+│   │   ├── FROM.MQ-0/
+│   │   └── __consumer_offsets-0/
+│   └── connect-data/                             [NEW]
+│       ├── connect-standalone.properties         [COPIED from MQ v10 &amp; EDITED]
+│       ├── mq-source.properties                  [COPIED from MQ v10 &amp; EDITED]
+│       └── connect.offsets                       [NEW]
+└── kafka-connect-plugins/                        plugin.path
+    └── mq-source-plugin/                         [NEW] one folder = one plugin
+        ├── kafka-connect-mq-source.jar           [COPIED] from MQ v10 Connector Pack
+        ├── jms.jar                               [COPIED] from MQ v10 java/lib
+        ├── com.ibm.mq.allclient.jar              [COPIED] from MQ v10 java/lib
+        └── org.json.jar                          [COPIED] from MQ v10 java/lib
+
+Read-only and shared (used, not changed)
+├── /usr/lpp/java/J17.0_64/                       Java 17 via JAVA_HOME and PATH
+├── /usr/lpp/mqm/v1000/java/lib/                  MQ v10 JARs and libmqjbnd64.so (via LIBPATH)
+└── /usr/lpp/mqm/v1000/kafka-connect/             IBM-supported Kafka Connect runtime &amp; MQ connectors
+</code></pre></div>
+<h2 id="appendix-b-list-your-real-tree-to-compare">Appendix B: List your real tree to compare</h2>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w">  </span><span class="nv">$HOME</span>/kafka-broker<span class="w"> </span><span class="nv">$HOME</span>/kafka-broker/kafka-data<span class="w"> </span><span class="nv">$HOME</span>/kafka-broker/connect-data
+ls<span class="w"> </span>-lT<span class="w"> </span><span class="nv">$HOME</span>/kafka-broker/kafka_2.13-4.2.0/config/server.properties
+ls<span class="w"> </span>-lT<span class="w"> </span><span class="nv">$HOME</span>/kafka-broker/connect-data
+ls<span class="w"> </span>-l<span class="w">  </span><span class="nv">$HOME</span>/kafka-connect-plugins<span class="w"> </span><span class="nv">$HOME</span>/kafka-connect-plugins/mq-source-plugin
+</code></pre></div>
+<p>In the <code>ls -lT</code> output:
+- <code>server.properties</code> should show <code>t ISO8859-1</code>.
+- <code>connect-standalone.properties</code> should show <code>t IBM-1047</code>.
+- The plugin JARs copied from the MQ directory are read-only (<code>-r--------</code>). That's fine, because Connect only reads them.</p>
+<h2 id="appendix-c-additional-resources">Appendix C: Additional resources</h2>
+<p><a href="https://github.com/ibm-messaging/kafka-connect-mq-source">Connector docs</a></p>
+<p><a href="https://ibm.github.io/event-automation/es/connecting/mq/">Event Automation docs</a></p>
 
 
 

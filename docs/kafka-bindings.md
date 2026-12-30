@@ -187,10 +187,15 @@ ls -l $PLUGINS/mq-source-plugin
 cp -R $MQ_KAFKA_CONNECT $LAB/kafka-connect-runtime
 chmod -R u+w $LAB/kafka-connect-runtime
 chmod +x $LAB/kafka-connect-runtime/bin/*.sh
-chtag -R -tc ISO8859-1 $LAB/kafka-connect-runtime/bin
+head -c 16 $LAB/kafka-connect-runtime/bin/connect-standalone.sh | od -An -tx1
 ```
 
-Tag the scripts `ISO8859-1` only if `head -c 16 $LAB/kafka-connect-runtime/bin/connect-standalone.sh | od -An -tx1` starts with `23 21`. If it starts with `7b 5a`, use `IBM-1047`.
+The output starts `23 21` if the scripts are ASCII, or `7b 5a` if they are EBCDIC. Tag them to match. Run **only one** of these:
+
+```bash
+chtag -R -tc ISO8859-1 $LAB/kafka-connect-runtime/bin   # output started 23 21
+chtag -R -tc IBM-1047 $LAB/kafka-connect-runtime/bin    # output started 7b 5a
+```
 
 2\. Write the worker config. The converters pass raw message bytes straight through, and Connect will not start without them:
 
